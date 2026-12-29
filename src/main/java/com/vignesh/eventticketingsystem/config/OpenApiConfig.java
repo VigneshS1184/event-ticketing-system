@@ -2,7 +2,7 @@ package com.vignesh.eventticketingsystem.config;
 
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
-import io.swagger.v3.oas.models.security.SecurityRequirement;
+import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.security.SecurityScheme;
 
 import org.springframework.context.annotation.Bean;
@@ -15,9 +15,19 @@ public class OpenApiConfig {
     public OpenAPI customOpenAPI() {
 
         return new OpenAPI()
+                // Define the API's title, description and version
+                .info(new Info()
+                        .title("Event Ticketing System API")
+                        .description(
+                                "REST API for event discovery, seat booking, " +
+                                "payment verification and booking management. " +
+                                "Protected endpoints use Keycloak JWT authentication."
+                        )
+                        .version("1.0.0")
+                )
+                // Register JWT Bearer authentication for protected endpoints
                 .components(
                         new Components()
-                                // Tell Swagger that our API uses JWT Bearer authentication
                                 .addSecuritySchemes(
                                         "bearerAuth",
                                         new SecurityScheme()
@@ -25,11 +35,6 @@ public class OpenApiConfig {
                                                 .scheme("bearer")
                                                 .bearerFormat("JWT")
                                 )
-                )
-                // Tell Swagger that API operations use bearerAuth
-                .addSecurityItem(
-                        new SecurityRequirement()
-                                .addList("bearerAuth")
                 );
     }
 }

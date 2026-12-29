@@ -1,0 +1,59 @@
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: event-ticketing-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: event_ticketing_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${EVENT_TICKETING_DB_PASSWORD:?Set EVENT_TICKETING_DB_PASSWORD first}
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d event_ticketing_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: event-ticketing-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/event_ticketing_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      EVENT_TICKETING_DB_PASSWORD: ${EVENT_TICKETING_DB_PASSWORD:?Set EVENT_TICKETING_DB_PASSWORD first}
+
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://localhost:8393/realms/event-ticketing
+      JWT_JWK_SET_URI: http://keycloak:8080/realms/event-ticketing/protocol/openid-connect/certs
+      JWT_AUDIENCE: event-ticketing-api
+
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:?Set RAZORPAY_KEY_ID first}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:?Set RAZORPAY_KEY_SECRET first}
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.7.2
+    container_name: event-ticketing-keycloak
+    restart: unless-stopped
+    command: start-dev
+    ports:
+      - "127.0.0.1:8393:8080"
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USERNAME:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?Set KEYCLOAK_ADMIN_PASSWORD first}
+      KC_HOSTNAME: http://localhost:8393
+    volumes:
+      - ./keycloak-data:/opt/keycloak/data/h2
+
+volumes:
+  postgres_data:

@@ -152,7 +152,7 @@ public BookingResponse createBooking(BookingCreateRequest request) {
     booking.setBookingDate(now);
 
     // Give the user 10 minutes to complete payment
-    booking.setExpiresAt(now.plusMinutes(10));
+    booking.setExpiresAt(now.plusMinutes(15));
 
     // Save the booking first so it receives its database ID
     Booking savedBooking = bookingRepository.save(booking);

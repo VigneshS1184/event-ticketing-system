@@ -30,12 +30,17 @@ public class SecurityConfig {
     @Profile("!test")
     public JwtDecoder jwtDecoder(
             @Value("${spring.security.oauth2.resourceserver.jwt.issuer-uri}") String issuerUri,
-            @Value("${app.security.jwt.audience:event-ticketing-api}") String expectedAudience) {
+            @Value("${app.security.jwt.audience:event-ticketing-api}") String expectedAudience,
+            @Value("${app.security.jwt.jwk-set-uri}") String jwkSetUri) {
 
+        // Retrieve signing keys from the configured JWK endpoint.
         NimbusJwtDecoder decoder = NimbusJwtDecoder
-                .withIssuerLocation(issuerUri)
+                .withJwkSetUri(jwkSetUri)
                 .build();
+
+        // Continue validating issuer, token timestamps and audience.
         decoder.setJwtValidator(jwtValidator(issuerUri, expectedAudience));
+
         return decoder;
     }
 

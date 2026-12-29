@@ -1,0 +1,36 @@
+
+# Git history and Git configuration
+.git/
+.gitignore
+
+# Maven build output
+target/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# Local backups and database files
+backups/
+event_ticketing_backup
+keycloak-data/
+
+# Environment files and secrets
+.env
+.env.*
+
+# Logs
+*.log
+startup-error.txt
+
+# OS files
+.DS_Store
+Thumbs.db
+*.lnk
+
+# Local review artifacts
+openapi-review.json
+
+# Razorpay test checkout page
+razorpay-test.html

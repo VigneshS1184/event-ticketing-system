@@ -1,10 +1,14 @@
-HELP.md
+
+# Maven build output
 target/
-.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
+build/
 
-### STS ###
+# Maven wrapper
+.mvn/wrapper/maven-wrapper.jar
+
+# Spring Tool Suite / Eclipse
 .apt_generated
 .classpath
 .factorypath
@@ -13,32 +17,44 @@ target/
 .springBeans
 .sts4-cache
 
-### IntelliJ IDEA ###
-.idea
+# IntelliJ IDEA
+.idea/
 *.iws
 *.iml
 *.ipr
 
-### NetBeans ###
+# NetBeans
 /nbproject/private/
 /nbbuild/
 /dist/
 /nbdist/
 /.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
 
-### VS Code ###
+# Visual Studio Code
 .vscode/
-# Keycloak database backups
-/backups/
 
-# Local logs
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Database backups and local database files
+/backups/
+/event_ticketing_backup
+/keycloak-data/
+
+# Logs
+*.log
 /startup-error.txt
 
-# Windows shortcuts
+# Operating system files
 *.lnk
+.DS_Store
+Thumbs.db
 
-# Local backups
-/backups/
+# Documentation helper files
+HELP.md
+
+/razorpay-test.html
+
+/openapi-review.json
